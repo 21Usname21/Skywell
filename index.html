@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Skylink Şifre Üretici</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+body{
+  margin:0;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f172a;
+  font-family:Arial, sans-serif;
+  color:#e5e7eb;
+}
+.box{
+  width:320px;
+  background:#020617;
+  padding:20px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,0,0,.8);
+}
+
+/* LOGO */
+.logo img{
+  max-width:140px;
+  width:100%;
+  height:auto;
+  margin-bottom:10px;
+  display:block;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* BAŞLIK */
+h1{
+  font-size:18px;
+  margin:6px 0;
+}
+.ver{
+  font-size:12px;
+  opacity:.7;
+  margin-bottom:16px;
+}
+
+/* VIN */
+input{
+  width:130px;
+  padding:8px;
+  font-size:15px;
+  border:none;
+  border-radius:6px;
+  text-align:center;
+  display:block;
+  margin:0 auto 14px auto;
+}
+
+/* BUTON */
+button{
+  width:100%;
+  padding:10px;
+  font-size:15px;
+  border:none;
+  border-radius:6px;
+  background:#2563eb;
+  color:#fff;
+  cursor:pointer;
+}
+button:active{
+  background:#1d4ed8;
+}
+
+/* ÇIKTI */
+.out{
+  margin-top:14px;
+  font-size:13px;
+  word-break:break-all;
+}
+.label{
+  font-size:11px;
+  opacity:.6;
+  margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- LOGO (AYNI KLASÖRDE logo.png OLMALI) -->
+  <div class="logo">
+    <img src="logo.png" alt="Logo">
+  </div>
+
+  <h1>Skywell Yeni Ekran Şifre Üretici</h1>
+  <div class="ver">Firmware: 2.07.06b</div>
+
+  <input type="number" id="vin" placeholder="VIN">
+
+  <button onclick="uret()">Şifre Üret</button>
+
+  <div class="out">
+    <div class="label">Düz Şifre</div>
+    <div id="plain">-</div>
+
+    <div class="label">Base64 Şifre</div>
+    <div id="b64">-</div>
+  </div>
+
+</div>
+
+<script>
+function uret(){
+  const vin = document.getElementById("vin").value;
+  if(!vin) return;
+
+  // 2 × 7 × 6 = 84
+  const sabit = 84;
+
+  let fark = vin - sabit;
+  let ek = fark.toString();
+
+  // ilk rakamı at
+  if(ek.length >= 3){
+    ek = ek.substring(1);
+  }
+
+  const plain = vin + ek;
+  const b64 = btoa(plain).replace(/=/g,"");
+
+  document.getElementById("plain").innerText = plain;
+  document.getElementById("b64").innerText = b64;
+}
+</script>
+
+</body>
+</html>
